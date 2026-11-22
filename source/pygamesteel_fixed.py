@@ -1,6 +1,8 @@
+from pathlib import Path
 import argparse
 
 import pygame
+from PIL import Image
 
 
 def main():
@@ -35,6 +37,14 @@ def main():
             clock.tick(60)
 
         pygame.image.save(screen, args.output)
+
+        preview_path = Path(args.output).with_name(
+            Path(args.output).stem + "-preview.png"
+        )
+        with Image.open(args.output) as image:
+            image.thumbnail((400, 300))
+            image.save(preview_path)
+        print(f"Saved preview: {preview_path}")
         print(f"Rendered frames: {rendered_frames}")
         print(f"Video driver: {pygame.display.get_driver()}")
         print(f"Saved image: {args.output}")
