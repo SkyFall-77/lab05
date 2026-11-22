@@ -1,0 +1,13 @@
+FROM python:3.11-slim
+WORKDIR /hello
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY pygamesteel_fixed.py .
+
+ENV PYTHONUNBUFFERED=1 \
+    SDL_VIDEODRIVER=dummy \
+    SDL_AUDIODRIVER=dummy
+
+CMD ["python", "pygamesteel_fixed.py"]
