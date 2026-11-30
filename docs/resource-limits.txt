@@ -1,0 +1,1 @@
+MemoryBytes=67108864 NanoCPUs=500000000

@@ -1,0 +1,3 @@
+CONTAINER ID   IMAGE                                     COMMAND                  CREATED         STATUS    PORTS     NAMES
+9bcc43ff2d28   geminishkvdev/hello-appsec-world:latest   "python hello.py"        1 second ago    Created             second
+5a0247ae1849   hello-appsec-world:optimized              "python pygamesteel_…"   3 minutes ago   Created             first
