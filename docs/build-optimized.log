@@ -1,0 +1,109 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 734B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 1.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 101B done
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 77B done
+#4 DONE 0.0s
+
+#5 [builder 1/4] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#5 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#5 sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 10.37kB / 10.37kB done
+#5 sha256:807598ca5fc229ee3c3df79960185d05138befcd43ebc337d0a0ac3d19612285 1.75kB / 1.75kB done
+#5 sha256:9d7e0f964ba1348eed5805424131844dd261277ec623f70cf9adbebcf3e08cac 5.49kB / 5.49kB done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 0B / 29.84MB 0.1s
+#5 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0B / 1.29MB 0.1s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 0B / 14.47MB 0.1s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 3.15MB / 29.84MB 1.1s
+#5 sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 1.29MB / 1.29MB 0.9s done
+#5 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 0B / 248B 1.1s
+#5 sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 248B / 248B 1.2s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 5.24MB / 29.84MB 1.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 7.34MB / 29.84MB 1.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 9.44MB / 29.84MB 1.8s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 12.58MB / 29.84MB 2.1s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 1.05MB / 14.47MB 2.1s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 14.68MB / 29.84MB 2.4s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 18.87MB / 29.84MB 2.9s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 2.10MB / 14.47MB 3.2s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 20.97MB / 29.84MB 3.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 23.07MB / 29.84MB 3.7s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 3.15MB / 14.47MB 3.7s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 4.1s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 4.19MB / 14.47MB 4.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 28.31MB / 29.84MB 4.6s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 4.7s done
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 5.24MB / 14.47MB 4.8s
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 6.29MB / 14.47MB 5.1s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 7.34MB / 14.47MB 5.4s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 8.39MB / 14.47MB 5.8s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 9.44MB / 14.47MB 6.0s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 10.49MB / 14.47MB 6.1s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 11.53MB / 14.47MB 6.4s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 12.58MB / 14.47MB 6.5s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 13.63MB / 14.47MB 6.6s
+#5 sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 14.47MB / 14.47MB 6.7s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 5.3s
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 5.9s done
+#5 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4
+#5 extracting sha256:ac4f3e55c8492b4403bd1889a560387dc9a1fadff3bfc48a7b085e0738a5fcb4 0.6s done
+#5 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808
+#5 extracting sha256:03bf319e97a9288588235831373f7e1eb9277b2b24375f84d97bd3c6192ba808 4.3s done
+#5 extracting sha256:7cb68d39cd284bb0f746ee037b6c487e5cb431f600487f124bca7f6b433851ea 0.0s done
+#5 DONE 16.1s
+
+#6 [builder 2/4] WORKDIR /hello
+#6 DONE 0.3s
+
+#7 [builder 3/4] COPY requirements.txt .
+#7 DONE 0.1s
+
+#8 [builder 4/4] RUN pip wheel --no-cache-dir --wheel-dir=/wheels -r requirements.txt
+#8 2.377 Collecting pygame==2.6.1 (from -r requirements.txt (line 1))
+#8 2.597   Downloading pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)
+#8 2.737 Collecting Pillow==13.0.0 (from -r requirements.txt (line 2))
+#8 2.913   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#8 2.989 Downloading pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.0 MB)
+#8 4.706    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 8.1 MB/s eta 0:00:00
+#8 4.762 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#8 5.723    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 7.4 MB/s eta 0:00:00
+#8 5.723 Saved /wheels/pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+#8 5.835 Saved /wheels/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+#8 6.063 
+#8 6.063 [notice] A new release of pip is available: 24.0 -> 26.3
+#8 6.063 [notice] To update, run: pip install --upgrade pip
+#8 DONE 6.3s
+
+#9 [stage-1 4/6] RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels     pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt
+#9 1.921 Looking in links: /wheels
+#9 1.933 Processing /wheels/pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.txt (line 1))
+#9 1.941 Processing /wheels/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 2))
+#9 2.005 Installing collected packages: pygame, Pillow
+#9 2.965 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 2.965 Successfully installed Pillow-13.0.0 pygame-2.6.1
+#9 DONE 3.4s
+
+#10 [stage-1 5/6] RUN groupadd --gid 10001 appuser     && useradd --uid 10001 --gid appuser        --no-create-home --shell /usr/sbin/nologin appuser
+#10 DONE 0.7s
+
+#11 [stage-1 6/6] COPY pygamesteel_fixed.py .
+#11 DONE 0.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.5s done
+#12 writing image sha256:9d4cb885c330af5cfa250f0e86fea218e7653dca6d4ac30e8b1c5374a98be0db
+#12 writing image sha256:9d4cb885c330af5cfa250f0e86fea218e7653dca6d4ac30e8b1c5374a98be0db 0.0s done
+#12 naming to docker.io/library/hello-appsec-world done
+#12 naming to docker.io/library/hello-appsec-world:optimized done
+#12 DONE 0.5s

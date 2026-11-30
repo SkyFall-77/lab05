@@ -1,0 +1,3 @@
+Tags=["hello-appsec-world:single"] SizeBytes=193918268 Layers=8 User=
+Tags=["hello-appsec-world:multi-wheels","hello-appsec-world:pillow"] SizeBytes=215026148 Layers=9 User=
+Tags=["hello-appsec-world:latest","hello-appsec-world:optimized"] SizeBytes=193902847 Layers=9 User=appuser:appuser

@@ -1,20 +1,29 @@
-import sys
-import time
+import json
+import os
+import socket
+from urllib.parse import urlparse
 
 import requests
 
 
-def colorful_print(text):
-    colors = ["\033[91m", "\033[92m", "\033[93m", "\033[94m", "\033[95m"]
-    reset = "\033[0m"
-    for i, char in enumerate(text):
-        color = colors[i % len(colors)]
-        sys.stdout.write(color + char + reset)
-        sys.stdout.flush()
-        time.sleep(0.2)
-    print()
+def main():
+    base_url = os.environ.get("SERVER_URL", "http://server:8000").rstrip("/")
+    hostname = urlparse(base_url).hostname
+    print(f"DNS: {hostname} -> {socket.gethostbyname(hostname)}")
+
+    with requests.Session() as session:
+        for endpoint in ("/", "/health", "/info", "/image", "/preview"):
+            response = session.get(base_url + endpoint, timeout=10)
+            response.raise_for_status()
+            print(
+                f"GET {endpoint}: HTTP {response.status_code}, "
+                f"bytes={len(response.content)}"
+            )
+            if endpoint == "/info":
+                print(json.dumps(response.json(), ensure_ascii=False))
+
+    print("All HTTP requests completed successfully.")
 
 
 if __name__ == "__main__":
-    response = requests.get("http://server:8000/")  # nosec B113
-    colorful_print(response.text)
+    main()

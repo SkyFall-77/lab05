@@ -1,0 +1,11 @@
+server-1  |  * Serving Flask app 'app'
+server-1  |  * Debug mode: off
+server-1  | [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+server-1  |  * Running on all addresses (0.0.0.0)
+server-1  |  * Running on http://127.0.0.1:8000
+server-1  |  * Running on http://172.18.0.2:8000
+server-1  | [33mPress CTRL+C to quit[0m
+server-1  | 172.18.0.3 - - [30/Nov/2026 21:39:52] "GET / HTTP/1.1" 200 -
+server-1  | 172.18.0.1 - - [30/Nov/2026 21:40:11] "GET / HTTP/1.1" 200 -
+server-1  | 172.18.0.1 - - [30/Nov/2026 21:40:31] "GET / HTTP/1.1" 200 -
+server-1  | 172.18.0.1 - - [30/Nov/2026 21:40:31] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
