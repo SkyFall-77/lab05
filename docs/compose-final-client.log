@@ -1,0 +1,8 @@
+client-1  | DNS: server -> 172.18.0.2
+client-1  | GET /: HTTP 200, bytes=562
+client-1  | GET /health: HTTP 200, bytes=15
+client-1  | GET /info: HTTP 200, bytes=76
+client-1  | {"hostname": "e74c1356de33", "image_size": [800, 600], "preview_size": [400, 300]}
+client-1  | GET /image: HTTP 200, bytes=9660
+client-1  | GET /preview: HTTP 200, bytes=5813
+client-1  | All HTTP requests completed successfully.

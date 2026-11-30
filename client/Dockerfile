@@ -1,13 +1,17 @@
-FROM python:3.11-slim AS builder
+FROM python:3.11-slim
 WORKDIR /app
+
 COPY requirements.txt .
-RUN pip install --upgrade pip && pip wheel --wheel-dir=/wheels -r requirements.txt
-FROM python:3.11-slim 
-WORKDIR /app
-COPY --from=builder /wheels /wheels 
-COPY requirements.txt .
-RUN pip install --no-index --find-links=/wheels -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+RUN groupadd --gid 10001 appuser \
+    && useradd --uid 10001 --gid appuser \
+       --no-create-home --shell /usr/sbin/nologin appuser
+
 COPY client.py .
 
-ENV PYTHONUNBUFFERED=1
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+USER appuser:appuser
 CMD ["python", "client.py"]

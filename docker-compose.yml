@@ -1,21 +1,29 @@
-version: "3.8"
-
-networks:
-  app_net:
-
 services:
   server:
-    build: ./server
+    build:
+      context: .
+      dockerfile: server/Dockerfile
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     networks:
       - app_net
-    command: python app.py
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
 
   client:
     build: ./client
+    environment:
+      SERVER_URL: http://server:8000
     depends_on:
-      - server
+      server:
+        condition: service_healthy
     networks:
       - app_net
-    command: python client.py
+
+networks:
+  app_net:
+    driver: bridge

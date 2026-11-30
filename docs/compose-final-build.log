@@ -1,0 +1,196 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 924B done
+#1 DONE 0.0s
+
+#2 [client internal] load build definition from Dockerfile
+#2 transferring dockerfile: 411B 0.0s done
+#2 DONE 0.0s
+
+#3 [server internal] load build definition from Dockerfile
+#3 transferring dockerfile: 758B done
+#3 DONE 0.0s
+
+#4 [server internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.3s
+
+#4 [server internal] load metadata for docker.io/library/python:3.11-slim
+#4 DONE 0.3s
+
+#5 [client internal] load .dockerignore
+#5 transferring context: 126B done
+#5 DONE 0.0s
+
+#6 [server 1/6] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#6 DONE 0.0s
+
+#7 [server internal] load .dockerignore
+#7 transferring context: 126B done
+#7 DONE 0.1s
+
+#8 [client 3/6] COPY requirements.txt .
+#8 CACHED
+
+#9 [client internal] load build context
+#9 transferring context: 933B done
+#9 DONE 0.0s
+
+#10 [client 2/6] WORKDIR /app
+#10 CACHED
+
+#11 [server internal] load build context
+#11 transferring context: 3.64kB done
+#11 DONE 0.1s
+
+#10 [server 2/6] WORKDIR /app
+#10 CACHED
+
+#12 [server builder 3/4] COPY server/requirements.txt .
+#12 DONE 0.1s
+
+#13 [client 4/6] RUN pip install --no-cache-dir -r requirements.txt
+#13 2.293 Collecting requests==2.28.1 (from -r requirements.txt (line 1))
+#13 2.473   Downloading requests-2.28.1-py3-none-any.whl.metadata (4.6 kB)
+#13 3.038 Collecting charset-normalizer<3,>=2 (from requests==2.28.1->-r requirements.txt (line 1))
+#13 3.082   Downloading charset_normalizer-2.1.1-py3-none-any.whl.metadata (11 kB)
+#13 3.226 Collecting idna<4,>=2.5 (from requests==2.28.1->-r requirements.txt (line 1))
+#13 3.298   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#13 3.386 Collecting urllib3<1.27,>=1.21.1 (from requests==2.28.1->-r requirements.txt (line 1))
+#13 3.442   Downloading urllib3-1.26.20-py2.py3-none-any.whl.metadata (50 kB)
+#13 3.458      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.1/50.1 kB ? eta 0:00:00
+#13 3.554 Collecting certifi>=2017.4.17 (from requests==2.28.1->-r requirements.txt (line 1))
+#13 3.618   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#13 3.678 Downloading requests-2.28.1-py3-none-any.whl (62 kB)
+#13 3.678    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.8/62.8 kB ? eta 0:00:00
+#13 3.742 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#13 3.762    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 5.9 MB/s eta 0:00:00
+#13 3.802 Downloading charset_normalizer-2.1.1-py3-none-any.whl (39 kB)
+#13 3.866 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#13 3.890    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 2.5 MB/s eta 0:00:00
+#13 3.946 Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)
+#13 3.974    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.2/144.2 kB ? eta 0:00:00
+#13 4.006 Installing collected packages: urllib3, idna, charset-normalizer, certifi, requests
+#13 4.258 Successfully installed certifi-2026.11.20 charset-normalizer-2.1.1 idna-3.20 requests-2.28.1 urllib3-1.26.20
+#13 4.278 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#13 4.486 
+#13 4.486 [notice] A new release of pip is available: 24.0 -> 26.3
+#13 4.486 [notice] To update, run: pip install --upgrade pip
+#13 DONE 4.7s
+
+#14 [server builder 4/4] RUN pip wheel --no-cache-dir --wheel-dir=/wheels -r requirements.txt
+#14 2.265 Collecting flask==2.3.3 (from -r requirements.txt (line 1))
+#14 2.397   Downloading flask-2.3.3-py3-none-any.whl.metadata (3.6 kB)
+#14 2.501 Collecting werkzeug==2.3.7 (from -r requirements.txt (line 2))
+#14 2.553   Downloading werkzeug-2.3.7-py3-none-any.whl.metadata (4.1 kB)
+#14 2.837 Collecting pygame==2.6.1 (from -r requirements.txt (line 3))
+#14 2.881   Downloading pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (12 kB)
+#14 3.182 Collecting Pillow==13.0.0 (from -r requirements.txt (line 4))
+#14 3.242   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#14 3.334 Collecting Jinja2>=3.1.2 (from flask==2.3.3->-r requirements.txt (line 1))
+#14 3.374   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#14 3.454 Collecting itsdangerous>=2.1.2 (from flask==2.3.3->-r requirements.txt (line 1))
+#14 3.498   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#14 3.586 Collecting click>=8.1.3 (from flask==2.3.3->-r requirements.txt (line 1))
+#14 3.642   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#14 3.706 Collecting blinker>=1.6.2 (from flask==2.3.3->-r requirements.txt (line 1))
+#14 3.750   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#14 3.894 Collecting MarkupSafe>=2.1.1 (from werkzeug==2.3.7->-r requirements.txt (line 2))
+#14 3.946   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#14 4.018 Downloading flask-2.3.3-py3-none-any.whl (96 kB)
+#14 4.142    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 96.1/96.1 kB 1.0 MB/s eta 0:00:00
+#14 4.202 Downloading werkzeug-2.3.7-py3-none-any.whl (242 kB)
+#14 4.286    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 242.2/242.2 kB 3.1 MB/s eta 0:00:00
+#14 4.314 Downloading pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.0 MB)
+#14 ...
+
+#15 [client 5/6] RUN groupadd --gid 10001 appuser     && useradd --uid 10001 --gid appuser        --no-create-home --shell /usr/sbin/nologin appuser
+#15 DONE 1.0s
+
+#16 [client 6/6] COPY client.py .
+#16 DONE 0.2s
+
+#14 [server builder 4/4] RUN pip wheel --no-cache-dir --wheel-dir=/wheels -r requirements.txt
+#14 5.835    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.0/14.0 MB 10.5 MB/s eta 0:00:00
+#14 5.895 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#14 ...
+
+#17 [client] exporting to image
+#17 exporting layers 0.3s done
+#17 writing image sha256:82cdedb339680ff32f028c7496987d05bb4b9c111af497931ecfc445417bc38d done
+#17 naming to docker.io/library/lab05-client done
+#17 DONE 0.3s
+
+#18 [client] resolving provenance for metadata file
+#18 DONE 0.0s
+
+#14 [server builder 4/4] RUN pip wheel --no-cache-dir --wheel-dir=/wheels -r requirements.txt
+#14 6.503    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 11.7 MB/s eta 0:00:00
+#14 6.571 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#14 6.619 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#14 6.639    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 5.8 MB/s eta 0:00:00
+#14 6.679 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#14 6.751 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#14 6.751    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB ? eta 0:00:00
+#14 6.795 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#14 6.819 Saved /wheels/flask-2.3.3-py3-none-any.whl
+#14 6.819 Saved /wheels/werkzeug-2.3.7-py3-none-any.whl
+#14 6.847 Saved /wheels/pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl
+#14 6.847 Saved /wheels/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl
+#14 6.847 Saved /wheels/blinker-1.9.0-py3-none-any.whl
+#14 6.847 Saved /wheels/click-8.5.1-py3-none-any.whl
+#14 6.847 Saved /wheels/itsdangerous-2.2.0-py3-none-any.whl
+#14 6.847 Saved /wheels/jinja2-3.1.6-py3-none-any.whl
+#14 6.847 Saved /wheels/markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
+#14 7.060 
+#14 7.060 [notice] A new release of pip is available: 24.0 -> 26.3
+#14 7.060 [notice] To update, run: pip install --upgrade pip
+#14 DONE 7.2s
+
+#19 [server stage-1 4/7] RUN --mount=type=bind,from=builder,source=/wheels,target=/wheels     pip install --no-cache-dir --no-index --find-links=/wheels -r requirements.txt
+#19 1.773 Looking in links: /wheels
+#19 1.793 Processing /wheels/flask-2.3.3-py3-none-any.whl (from -r requirements.txt (line 1))
+#19 1.793 Processing /wheels/werkzeug-2.3.7-py3-none-any.whl (from -r requirements.txt (line 2))
+#19 1.793 Processing /wheels/pygame-2.6.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (from -r requirements.txt (line 3))
+#19 1.813 Processing /wheels/pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r requirements.txt (line 4))
+#19 1.813 Processing /wheels/jinja2-3.1.6-py3-none-any.whl (from flask==2.3.3->-r requirements.txt (line 1))
+#19 1.813 Processing /wheels/itsdangerous-2.2.0-py3-none-any.whl (from flask==2.3.3->-r requirements.txt (line 1))
+#19 1.833 Processing /wheels/click-8.5.1-py3-none-any.whl (from flask==2.3.3->-r requirements.txt (line 1))
+#19 1.833 Processing /wheels/blinker-1.9.0-py3-none-any.whl (from flask==2.3.3->-r requirements.txt (line 1))
+#19 1.833 Processing /wheels/markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from werkzeug==2.3.7->-r requirements.txt (line 2))
+#19 1.881 Installing collected packages: pygame, Pillow, MarkupSafe, itsdangerous, click, blinker, werkzeug, Jinja2, flask
+#19 2.845 Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.4 Pillow-13.0.0 blinker-1.9.0 click-8.5.1 flask-2.3.3 itsdangerous-2.2.0 pygame-2.6.1 werkzeug-2.3.7
+#19 2.865 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#19 DONE 3.2s
+
+#20 [server stage-1 5/7] RUN groupadd --gid 10001 appuser     && useradd --uid 10001 --gid appuser        --no-create-home --shell /usr/sbin/nologin appuser
+#20 DONE 0.6s
+
+#21 [server stage-1 6/7] COPY server/app.py .
+#21 DONE 0.1s
+
+#22 [server stage-1 7/7] COPY source/pygamesteel_fixed.py .
+#22 DONE 0.1s
+
+#23 [server] exporting to image
+#23 exporting layers
+#23 exporting layers 0.4s done
+#23 naming to docker.io/library/lab05-server
+#23 writing image sha256:4f94d1e0c809695782fd2cb5449caca2605a2ebee5a6667dc64167abe5aee368 done
+#23 naming to docker.io/library/lab05-server 0.0s done
+#23 DONE 0.4s
+
+#24 [server] resolving provenance for metadata file
+#24 DONE 0.0s
+ lab05-server  Built
+ lab05-client  Built
+ Network lab05_app_net  Creating
+ Network lab05_app_net  Created
+ Container lab05-server-1  Creating
+ Container lab05-server-1  Created
+ Container lab05-client-1  Creating
+ Container lab05-client-1  Created
+ Container lab05-server-1  Starting
+ Container lab05-server-1  Started
+ Container lab05-server-1  Waiting
+ Container lab05-server-1  Healthy
+ Container lab05-client-1  Starting
+ Container lab05-client-1  Started

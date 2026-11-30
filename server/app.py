@@ -1,30 +1,71 @@
-from flask import Flask, Response
+import socket
+import subprocess
+import sys
+from pathlib import Path
+
+from flask import Flask, jsonify, send_file
+from PIL import Image
 
 app = Flask(__name__)
+IMAGE = Path("/tmp/lab05.png")
+PREVIEW = Path("/tmp/lab05-preview.png")
 
 
-def colorful_text(text):
-    colors = ["red", "green", "yellow", "blue", "purple"]
-    spans = []
-    for i, char in enumerate(text):
-        color = colors[i % len(colors)]
-        spans.append(f'<span style="color:{color}">{char}</span>')
-    return "".join(spans)
+def dimensions(path):
+    with Image.open(path) as image:
+        return list(image.size)
 
 
-@app.route("/")
+@app.get("/")
 def index():
-    colored_message = colorful_text("hello appsec world")
-    html = f"""
-    <html>
-    <head><title>Colorful Output</title></head>
-    <body style="font-family: monospace; font-size: 24px;">
-    {colored_message}
-    </body>
+    return """
+    <!doctype html>
+    <html lang="ru">
+    <meta charset="utf-8">
+    <title>Лабораторная №5</title>
+    <style>
+      body {font-family: sans-serif; max-width: 1000px; margin: 30px auto;}
+      img {max-width: 100%; height: auto; border: 1px solid #ddd;}
+    </style>
+    <h1>Hello AppSec World</h1>
+    <h2>Изображение Pygame</h2>
+    <img src="/image" alt="Исходное изображение">
+    <h2>Миниатюра Pillow</h2>
+    <img src="/preview" alt="Уменьшенное изображение">
     </html>
     """
-    return Response(html, mimetype="text/html")
+
+
+@app.get("/health")
+def health():
+    ready = IMAGE.is_file() and PREVIEW.is_file()
+    return jsonify(ready=ready), 200 if ready else 503
+
+
+@app.get("/info")
+def info():
+    return jsonify(
+        hostname=socket.gethostname(),
+        image_size=dimensions(IMAGE),
+        preview_size=dimensions(PREVIEW),
+    )
+
+
+@app.get("/image")
+def original_image():
+    return send_file(IMAGE, mimetype="image/png")
+
+
+@app.get("/preview")
+def preview_image():
+    return send_file(PREVIEW, mimetype="image/png")
 
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=8000)  # nosec B104
+    script = Path(__file__).with_name("pygamesteel_fixed.py")
+    subprocess.run(
+        [sys.executable, str(script), "--output", str(IMAGE)],
+        check=True,
+        timeout=30,
+    )
+    app.run(host="0.0.0.0", port=8000)
