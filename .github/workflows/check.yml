@@ -1,0 +1,40 @@
+name: Compose check
+
+on:
+  push:
+    branches: [develop]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Build and verify application
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker compose config --quiet
+          docker compose up --build -d
+          client_id="$(docker compose ps -a -q client)"
+          test -n "$client_id"
+          result="$(timeout 60s docker wait "$client_id")"
+          test "$result" = "0"
+          curl --fail --max-time 10 http://127.0.0.1:8000/info |
+            python3 -c 'import json,sys; d=json.load(sys.stdin); assert d["image_size"] == [800,600]; assert d["preview_size"] == [400,300]; print(d)'
+          docker compose logs --no-color client
+
+      - name: Show logs
+        if: always()
+        run: docker compose logs --no-color
+
+      - name: Clean up
+        if: always()
+        run: docker compose down
